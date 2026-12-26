@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Call to Request Renewal | Independent Appliance Renewal & Maintenance</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        },
+                        brand: {
+                            teal: '#0d9488',
+                            tealLight: '#14b8a6',
+                            amber: '#f59e0b',
+                            orange: '#ea580c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth route fade-in animation */
+        .page-section {
+            display: none;
+            animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .page-section.active {
+            display: block;
+        }
+        @keyframes fadeSlideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Subtle pulse animation for Hotline 19387 CTA */
+        @keyframes softPulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(234, 88, 12, 0.55);
+            }
+            50% {
+                box-shadow: 0 0 0 12px rgba(234, 88, 12, 0);
+            }
+        }
+        .pulse-cta {
+            animation: softPulse 2.4s infinite;
+        }
+
+        /* Floating gentle bounce for side action buttons */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .float-btn {
+            animation: floatSlow 3.5s ease-in-out infinite;
+        }
+
+        /* Accordion smooth transition */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease, padding 0.35s ease;
+        }
+        .accordion-item.open .accordion-content {
+            max-height: 400px;
+        }
+        .accordion-item.open .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Card hover lift */
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen overflow-x-hidden">
+
+    <!-- Top Transparency Notice Bar (Google Ads Policy Compliance) -->
+    <div class="bg-navy-950 text-slate-200 text-xs sm:text-sm py-2 px-4 text-center border-b border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-3">
+            <span class="inline-flex items-center gap-1.5 font-medium text-amber-400">
+                <i class="fa-solid fa-circle-info"></i> Independent Service Notice:
+            </span>
+            <span>We are an independent appliance renewal & refurbishment service, not affiliated with any brand or manufacturer. We advertise on Google Ads to help customers reach our services.</span>
+        </div>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Brand Logo / Name -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-navy-900 to-teal-700 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-screwdriver-wrench text-lg"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-base sm:text-lg font-extrabold text-navy-900 leading-tight tracking-tight">Call to Request Renewal</span>
+                        <span class="text-[11px] font-medium text-teal-700 uppercase tracking-wider">Independent Appliance Service</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-1" id="desktop-nav">
+                    <a href="#home" data-route="home" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition">Home</a>
+                    <a href="#book-now" data-route="book-now" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition">Book Now</a>
+                    <a href="#our-work" data-route="our-work" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition">Our Work</a>
+                    <a href="#faq" data-route="faq" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition">FAQ</a>
+                    <a href="#privacy-policy" data-route="privacy-policy" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition">Privacy Policy</a>
+                    <a href="#contact-us" data-route="contact-us" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition">Contact Us</a>
+                </nav>
+
+                <!-- Hotline Quick CTA & Mobile Menu Toggle -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <a href="tel:19387" class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-orange-600 to-amber-500 hover:from-orange-700 hover:to-amber-600 text-white font-bold px-4 py-2.5 rounded-xl shadow-md transition-all pulse-cta">
+                        <i class="fa-solid fa-phone-volume"></i>
+                        <span>Hotline: 19387</span>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl" id="mobile-menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-2 pb-5 shadow-lg">
+            <div class="flex flex-col space-y-1">
+                <a href="#home" data-route="home" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">Home</a>
+                <a href="#book-now" data-route="book-now" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">Book Now</a>
+                <a href="#our-work" data-route="our-work" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">Our Work</a>
+                <a href="#faq" data-route="faq" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">FAQ</a>
+                <a href="#privacy-policy" data-route="privacy-policy" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">Privacy Policy</a>
+                <a href="#contact-us" data-route="contact-us" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">Contact Us</a>
+                <div class="pt-3 flex flex-col gap-2">
+                    <a href="tel:19387" class="w-full inline-flex items-center justify-center gap-2 bg-orange-600 text-white font-bold py-3 rounded-xl shadow">
+                        <i class="fa-solid fa-phone-volume"></i> Call Hotline: 19387
+                    </a>
+                    <a href="https://wa.me/201102670999" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 text-white font-bold py-3 rounded-xl shadow">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp: 01102670999
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container (Hash-Routed Views) -->
+    <main class="flex-grow">
+
+        <!-- ==================== SECTION 1: #home ==================== -->
+        <section id="home" class="page-section active">
+            <!-- Hero Banner -->
+            <div class="relative bg-gradient-to-br from-navy-950 via-navy-900 to-teal-900 text-white overflow-hidden">
+                <!-- Decorative background blur circles -->
+                <div class="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 rounded-full bg-teal-500/20 blur-3xl"></div>
+                <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-amber-500/15 blur-3xl"></div>
+
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                        <!-- Left Column: Copy & CTAs -->
+                        <div class="lg:col-span-7 space-y-6">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-500/20 border border-teal-400/30 text-teal-200 text-xs sm:text-sm font-semibold">
+                                <i class="fa-solid fa-shield-halved"></i>
+                                Independent Home Appliance Renewal Center
+                            </div>
+
+                            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
+                                Call to Request Renewal
+                                <span class="block text-transparent bg-clip-text bg-gradient-to-r from-teal-300 to-amber-300 mt-1">
+                                    Fresh Life for Your Appliances
+                                </span>
+                            </h1>
+
+                            <p class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
+                                Professional, independent refurbishment, renewal, and general maintenance for <strong>Refrigerators</strong>, <strong>Deep Freezers</strong>, <strong>Washing Machines</strong>, <strong>Water Heaters</strong>, and <strong>Stoves/Cookers</strong>. Transparent service with fast scheduling via phone or WhatsApp.
+                            </p>
+
+                            <!-- Primary Action Buttons -->
+                            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                                <a href="tel:19387" class="inline-flex items-center justify-center gap-3 bg-gradient-to-r from-orange-600 to-amber-500 hover:from-orange-700 hover:to-amber-600 text-white font-extrabold text-lg px-7 py-4 rounded-2xl shadow-xl transition pulse-cta">
+                                    <i class="fa-solid fa-phone-volume"></i>
+                                    Call 19387 Now
+                                </a>
+                                <a href="#book-now" class="inline-flex items-center justify-center gap-2 bg-white text-navy-900 hover:bg-slate-100 font-bold text-base px-7 py-4 rounded-2xl shadow-lg transition">
+                                    <i class="fa-solid fa-calendar-check text-teal-600"></i>
+                                    Book Renewal Online
+                                </a>
+                                <a href="https://wa.me/201102670999?text=Hello%20Call%20to%20Request%20Renewal%2C%20I%20would%20like%20to%20inquire%20about%20appliance%20renewal%20services." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base px-6 py-4 rounded-2xl shadow-lg transition">
+                                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                                    WhatsApp Us
+                                </a>
+                            </div>
+
+                            <!-- Quick Trust Highlights -->
+                            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-700/60 max-w-lg">
+                                <div>
+                                    <div class="text-2xl font-extrabold text-amber-400">19387</div>
+                                    <div class="text-xs text-slate-400">Direct Hotline</div>
+                                </div>
+                                <div>
+                                    <div class="text-2xl font-extrabold text-teal-300">Fast</div>
+                                    <div class="text-xs text-slate-400">Home Inspection</div>
+                                </div>
+                                <div>
+                                    <div class="text-2xl font-extrabold text-white">100%</div>
+                                    <div class="text-xs text-slate-400">Cookie-Free Site</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Featured Refrigerator & Deep Freezer Visual Grid -->
+                        <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+                            <div class="rounded-2xl overflow-hidden shadow-2xl border border-slate-700/50 bg-navy-800 hover-lift">
+                                <img src="https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&w=600&q=80"
+                                     onerror="this.onerror=null;this.src='https://placehold.co/600x700/0f172a/14b8a6?text=Refrigerator+Renewal';"
+                                     alt="Modern Refrigerator Renewal Service"
+                                     class="w-full h-56 sm:h-64 object-cover">
+                                <div class="p-3 text-center bg-navy-900/90">
+                                    <p class="text-sm font-bold text-white">Refrigerator Renewal</p>
+                                    <p class="text-xs text-teal-300">Cooling & Exterior Refresh</p>
+                                </div>
+                            </div>
+                            <div class="rounded-2xl overflow-hidden shadow-2xl border border-slate-700/50 bg-navy-800 mt-6 hover-lift">
+                                <img src="https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=600&q=80"
+                                     onerror="this.onerror=null;this.src='https://placehold.co/600x700/0f172a/f59e0b?text=Deep+Freezer+Service';"
+                                     alt="Deep Freezer Refurbishment Service"
+                                     class="w-full h-56 sm:h-64 object-cover">
+                                <div class="p-3 text-center bg-navy-900/90">
+                                    <p class="text-sm font-bold text-white">Deep Freezer Care</p>
+                                    <p class="text-xs text-amber-300">Sealing & Performance Check</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Services Overview Section -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-teal-600 font-bold text-sm uppercase tracking-wider">What We Do</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2">Comprehensive Independent Appliance Renewal</h2>
+                    <p class="text-slate-600 mt-3 text-base">We help extend the lifespan of your home appliances through thorough inspection, general maintenance, exterior renewal, and mechanical refurbishment.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Service Card 1 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover-lift">
+                        <div class="w-12 h-12 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-2xl mb-4">
+                            <i class="fa-solid fa-temperature-arrow-down"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy-900 mb-2">Refrigerators</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">Full cooling system check, rubber gasket replacement, thermostat calibration, and outer cabinet refurbishment.</p>
+                        <a href="#book-now" class="text-teal-700 font-semibold text-sm hover:underline inline-flex items-center gap-1">Request Service <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                    </div>
+
+                    <!-- Service Card 2 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover-lift">
+                        <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl mb-4">
+                            <i class="fa-regular fa-snowflake"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy-900 mb-2">Deep Freezers</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">General maintenance for upright and chest freezers, frost buildup resolution, door seal renewal, and cooling efficiency tuning.</p>
+                        <a href="#book-now" class="text-teal-700 font-semibold text-sm hover:underline inline-flex items-center gap-1">Request Service <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                    </div>
+
+                    <!-- Service Card 3 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover-lift">
+                        <div class="w-12 h-12 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-2xl mb-4">
+                            <i class="fa-solid fa-water"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy-900 mb-2">Washing Machines</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">Drum balance checks, drainage pump cleaning, belt and bearing renewal, and control panel inspection for smooth operation.</p>
+                        <a href="#book-now" class="text-teal-700 font-semibold text-sm hover:underline inline-flex items-center gap-1">Request Service <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                    </div>
+
+                    <!-- Service Card 4 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover-lift">
+                        <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl mb-4">
+                            <i class="fa-solid fa-fire-flame-curved"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy-900 mb-2">Water Heaters</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">Safety valve inspection, heating element cleaning, thermostat adjustment, and general maintenance for electric and gas units.</p>
+                        <a href="#book-now" class="text-teal-700 font-semibold text-sm hover:underline inline-flex items-center gap-1">Request Service <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                    </div>
+
+                    <!-- Service Card 5 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover-lift">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-2xl mb-4">
+                            <i class="fa-solid fa-burner"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy-900 mb-2">Stoves / Cookers</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">Burner cleaning, ignition switch renewal, oven door hinge adjustment, and thorough safety inspection for everyday cooking.</p>
+                        <a href="#book-now" class="text-teal-700 font-semibold text-sm hover:underline inline-flex items-center gap-1">Request Service <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                    </div>
+
+                    <!-- Service Card 6: Direct Call Card -->
+                    <div class="bg-gradient-to-br from-navy-900 to-teal-800 text-white rounded-2xl p-6 shadow-md flex flex-col justify-between hover-lift">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Need Immediate Assistance?</h3>
+                            <p class="text-slate-200 text-sm leading-relaxed">Speak directly with our independent support team to schedule your appliance inspection today.</p>
+                        </div>
+                        <div class="mt-6 space-y-2">
+                            <a href="tel:19387" class="w-full inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 rounded-xl transition">
+                                <i class="fa-solid fa-phone-volume"></i> Call 19387
+                            </a>
+                            <a href="https://wa.me/201102670999" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl transition">
+                                <i class="fa-brands fa-whatsapp"></i> WhatsApp 01102670999
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 2: #book-now ==================== -->
+        <section id="book-now" class="page-section">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+                <div class="text-center mb-10">
+                    <span class="text-teal-600 font-bold text-sm uppercase tracking-wider">Fast Scheduling</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2">Book Your Appliance Renewal</h2>
+                    <p class="text-slate-600 mt-2 max-w-2xl mx-auto">Complete the form below and submit to send your structured maintenance request directly to our team on WhatsApp (<strong>01102670999</strong>).</p>
+                </div>
+
+                <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                    <!-- Side Info Panel -->
+                    <div class="lg:col-span-4 bg-gradient-to-b from-navy-900 to-teal-900 text-white p-8 flex flex-col justify-between">
+                        <div class="space-y-6">
+                            <h3 class="text-2xl font-bold">How It Works</h3>
+                            <div class="flex items-start gap-3">
+                                <span class="w-7 h-7 rounded-full bg-teal-500/30 text-teal-200 flex items-center justify-center text-xs font-bold shrink-0">1</span>
+                                <p class="text-sm text-slate-200">Select your appliance type and describe the renewal or maintenance need.</p>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="w-7 h-7 rounded-full bg-teal-500/30 text-teal-200 flex items-center justify-center text-xs font-bold shrink-0">2</span>
+                                <p class="text-sm text-slate-200">Click Submit to open WhatsApp with your pre-filled request details.</p>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="w-7 h-7 rounded-full bg-teal-500/30 text-teal-200 flex items-center justify-center text-xs font-bold shrink-0">3</span>
+                                <p class="text-sm text-slate-200">Our independent team confirms your preferred appointment time.</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 pt-6 border-t border-slate-700/60 space-y-3">
+                            <p class="text-xs text-slate-300 uppercase tracking-wider font-semibold">Prefer to call?</p>
+                            <a href="tel:19387" class="inline-flex items-center gap-2 text-2xl font-extrabold text-amber-400 hover:text-amber-300">
+                                <i class="fa-solid fa-phone-volume"></i> 19387
+                            </a>
+                            <p class="text-xs text-slate-400">Independent service center. Not affiliated with any brand or manufacturer.</p>
+                        </div>
+                    </div>
+
+                    <!-- Booking Form -->
+                    <div class="lg:col-span-8 p-6 sm:p-10">
+                        <form id="booking-form" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="customer-name" class="block text-sm font-semibold text-navy-900 mb-1.5">Full Name *</label>
+                                    <input type="text" id="customer-name" required placeholder="e.g., Ahmed Hassan"
+                                           class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-none transition">
+                                </div>
+                                <div>
+                                    <label for="customer-phone" class="block text-sm font-semibold text-navy-900 mb-1.5">Phone Number *</label>
+                                    <input type="tel" id="customer-phone" required placeholder="e.g., 010xxxxxxxx"
+                                           class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-none transition">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="appliance-type" class="block text-sm font-semibold text-navy-900 mb-1.5">Appliance Type *</label>
+                                    <select id="appliance-type" required
+                                            class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-none transition">
+                                        <option value="" disabled selected>Select an appliance...</option>
+                                        <option value="Deep Freezer">Deep Freezer</option>
+                                        <option value="Refrigerator">Refrigerator</option>
+                                        <option value="Washing Machine">Washing Machine</option>
+                                        <option value="Water Heater">Water Heater</option>
+                                        <option value="Stove/Cooker">Stove / Cooker</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="customer-area" class="block text-sm font-semibold text-navy-900 mb-1.5">Area / Address *</label>
+                                    <input type="text" id="customer-area" required placeholder="City, District, or Street"
+                                           class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-none transition">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="issue-description" class="block text-sm font-semibold text-navy-900 mb-1.5">Issue or Renewal Description *</label>
+                                <textarea id="issue-description" rows="4" required placeholder="Briefly describe what needs renewal, refurbishment, or general maintenance..."
+                                          class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-none transition resize-none"></textarea>
+                            </div>
+
+                            <!-- Inline Status Message Box (Never uses alert) -->
+                            <div id="form-feedback" class="hidden rounded-xl p-4 text-sm font-medium bg-emerald-50 text-emerald-800 border border-emerald-200"></div>
+
+                            <button type="submit"
+                                    class="w-full inline-flex items-center justify-center gap-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-lg py-4 rounded-xl shadow-lg transition transform active:scale-[0.99]">
+                                <i class="fa-brands fa-whatsapp text-2xl"></i>
+                                Send Request via WhatsApp
+                            </button>
+                            <p class="text-xs text-center text-slate-500">
+                                Your details are not stored in browser cookies. They are only formatted into your WhatsApp message to our team.
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 3: #our-work ==================== -->
+        <section id="our-work" class="page-section">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-teal-600 font-bold text-sm uppercase tracking-wider">Portfolio & Results</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2">Our Work: Appliance Renewal Gallery</h2>
+                    <p class="text-slate-600 mt-2">Explore examples of our independent refurbishment and renewal care for refrigerators, deep freezers, and washing machines.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Work Item 1: Refrigerator -->
+                    <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 hover-lift flex flex-col">
+                        <div class="relative overflow-hidden h-64">
+                            <img src="https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&w=800&q=80"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/800x600/0f172a/14b8a6?text=Double+Door+Refrigerator';"
+                                 alt="Double-Door Refrigerator Renewal"
+                                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                            <span class="absolute top-3 left-3 bg-navy-900/85 text-white text-xs font-bold px-3 py-1 rounded-full">Refrigerator</span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h3 class="text-lg font-bold text-navy-900 mb-2">Double-Door Cooling & Seal Renewal</h3>
+                            <p class="text-sm text-slate-600 mb-4 flex-grow"><strong>Before:</strong> Weak cooling and worn door rubber causing frost buildup.<br><strong>After:</strong> Replaced gasket seal, cleaned condenser coils, and recalibrated cooling thermostat.</p>
+                            <a href="#book-now" class="text-teal-700 font-semibold text-sm hover:underline">Book similar renewal →</a>
+                        </div>
+                    </article>
+
+                    <!-- Work Item 2: Deep Freezer -->
+                    <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 hover-lift flex flex-col">
+                        <div class="relative overflow-hidden h-64">
+                            <img src="https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=800&q=80"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/800x600/0f172a/f59e0b?text=Upright+Deep+Freezer';"
+                                 alt="Deep Freezer Refurbishment"
+                                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                            <span class="absolute top-3 left-3 bg-amber-600/90 text-white text-xs font-bold px-3 py-1 rounded-full">Deep Freezer</span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h3 class="text-lg font-bold text-navy-900 mb-2">Upright Deep Freezer Performance Refresh</h3>
+                            <p class="text-sm text-slate-600 mb-4 flex-grow"><strong>Before:</strong> Uneven freezing and continuous motor noise.<br><strong>After:</strong> Fan assembly serviced, drainage cleared, and temperature stability restored.</p>
+                            <a href="#book-now" class="text-teal-700 font-semibold text-sm hover:underline">Book similar renewal →</a>
+                        </div>
+                    </article>
+
+                    <!-- Work Item 3: Washing Machine -->
+                    <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 hover-lift flex flex-col">
+                        <div class="relative overflow-hidden h-64">
+                            <img src="https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=800&q=80"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/800x600/0f172a/38bdf8?text=Washing+Machine+Care';"
+                                 alt="Front-Load Washing Machine Maintenance"
+                                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                            <span class="absolute top-3 left-3 bg-sky-700/90 text-white text-xs font-bold px-3 py-1 rounded-full">Washing Machine</span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h3 class="text-lg font-bold text-navy-900 mb-2">Front-Load Drum & Pump Overhaul</h3>
+                            <p class="text-sm text-slate-600 mb-4 flex-grow"><strong>Before:</strong> Heavy vibration during spin cycle and slow draining.<br><strong>After:</strong> Shock absorbers renewed, drain filter cleared, and smooth quiet spinning restored.</p>
+                            <a href="#book-now" class="text-teal-700 font-semibold text-sm hover:underline">Book similar renewal →</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 4: #faq ==================== -->
+        <section id="faq" class="page-section">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+                <div class="text-center mb-12">
+                    <span class="text-teal-600 font-bold text-sm uppercase tracking-wider">Helpful Answers</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2">Frequently Asked Questions</h2>
+                    <p class="text-slate-600 mt-2">Clear information about our independent appliance renewal services.</p>
+                </div>
+
+                <div class="space-y-4" id="faq-accordion">
+                    <!-- FAQ 1 -->
+                    <div class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden open">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between p-5 text-left font-bold text-navy-900 hover:bg-slate-50 transition">
+                            <span>Are you affiliated with any specific appliance brand or manufacturer?</span>
+                            <i class="fa-solid fa-chevron-down accordion-icon text-teal-600 transition-transform duration-300"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="px-5 pb-5 text-sm text-slate-600 leading-relaxed">
+                                No. <strong>Call to Request Renewal</strong> is a completely independent appliance refurbishment and maintenance service. We are not affiliated with, endorsed by, or representing any specific appliance brand or manufacturer.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 2 -->
+                    <div class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between p-5 text-left font-bold text-navy-900 hover:bg-slate-50 transition">
+                            <span>Which appliances do you service?</span>
+                            <i class="fa-solid fa-chevron-down accordion-icon text-teal-600 transition-transform duration-300"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="px-5 pb-5 text-sm text-slate-600 leading-relaxed">
+                                We provide independent renewal, refurbishment, and general maintenance for <strong>Refrigerators</strong>, <strong>Deep Freezers</strong>, <strong>Washing Machines</strong>, <strong>Water Heaters</strong>, and <strong>Stoves/Cookers</strong>.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 3 -->
+                    <div class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between p-5 text-left font-bold text-navy-900 hover:bg-slate-50 transition">
+                            <span>How are pricing estimates provided?</span>
+                            <i class="fa-solid fa-chevron-down accordion-icon text-teal-600 transition-transform duration-300"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="px-5 pb-5 text-sm text-slate-600 leading-relaxed">
+                                Costs depend on the appliance type, condition, and parts needed for renewal. After an initial phone consultation on <strong>19387</strong> or an on-site inspection, we provide a clear estimate before beginning any work.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 4 -->
+                    <div class="accordion-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between p-5 text-left font-bold text-navy-900 hover:bg-slate-50 transition">
+                            <span>How do customers find your services?</span>
+                            <i class="fa-solid fa-chevron-down accordion-icon text-teal-600 transition-transform duration-300"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="px-5 pb-5 text-sm text-slate-600 leading-relaxed">
+                                We advertise on Google Ads to help customers easily discover and reach our independent renewal services when searching for refrigerator, deep freezer, or washing machine maintenance.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 5: #privacy-policy ==================== -->
+        <section id="privacy-policy" class="page-section">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+                <div class="bg-white rounded-3xl p-8 sm:p-12 shadow-sm border border-slate-200 space-y-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-user-shield"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-3xl font-extrabold text-navy-900">Privacy Policy</h2>
+                            <p class="text-sm text-emerald-700 font-semibold">100% Cookie-Free Website</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 text-slate-600 text-sm sm:text-base leading-relaxed">
+                        <p>
+                            At <strong>Call to Request Renewal</strong>, we value your privacy and operate with complete transparency.
+                        </p>
+                        <h3 class="text-lg font-bold text-navy-900 pt-2">1. No Cookies Used</h3>
+                        <p>
+                            This website uses <strong>NO cookies</strong>. We do not place persistent tracking cookies, advertising cookies, or third-party behavioral tracking scripts on your device.
+                        </p>
+                        <h3 class="text-lg font-bold text-navy-900 pt-2">2. How We Use Form Data</h3>
+                        <p>
+                            When you fill out the booking request form on our site, the information you enter (name, phone number, area, appliance type, and description) is <strong>not stored in a website database</strong>. Instead, it is formatted directly into a WhatsApp message link so you can send your request straight to our service team at <strong>01102670999</strong>.
+                        </p>
+                        <h3 class="text-lg font-bold text-navy-900 pt-2">3. Advertising Transparency</h3>
+                        <p>
+                            We advertise on Google Ads to help customers find and connect with our independent home appliance renewal services.
+                        </p>
+                        <h3 class="text-lg font-bold text-navy-900 pt-2">4. Contact Us</h3>
+                        <p>
+                            If you have any questions about this privacy policy, please call our hotline at <strong>19387</strong> or message us on WhatsApp at <strong>01102670999</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 6: #contact-us ==================== -->
+        <section id="contact-us" class="page-section">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+                <div class="text-center mb-12">
+                    <span class="text-teal-600 font-bold text-sm uppercase tracking-wider">Get In Touch</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2">Contact Us</h2>
+                    <p class="text-slate-600 mt-2">Reach our independent appliance renewal team quickly by phone or WhatsApp.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Hotline Card -->
+                    <div class="bg-white rounded-2xl p-8 text-center shadow-sm border border-slate-200 hover-lift">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center text-2xl mb-4">
+                            <i class="fa-solid fa-phone-volume"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy-900 mb-1">Direct Hotline</h3>
+                        <p class="text-3xl font-extrabold text-orange-600 mb-4">19387</p>
+                        <a href="tel:19387" class="inline-flex items-center justify-center gap-2 w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 rounded-xl transition">
+                            Call Now
+                        </a>
+                    </div>
+
+                    <!-- WhatsApp Card -->
+                    <div class="bg-white rounded-2xl p-8 text-center shadow-sm border border-slate-200 hover-lift">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mb-4">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy-900 mb-1">WhatsApp Support</h3>
+                        <p class="text-2xl font-extrabold text-emerald-600 mb-4">01102670999</p>
+                        <a href="https://wa.me/201102670999" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl transition">
+                            Chat on WhatsApp
+                        </a>
+                    </div>
+
+                    <!-- Service Hours Card -->
+                    <div class="bg-white rounded-2xl p-8 text-center shadow-sm border border-slate-200 hover-lift">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-teal-100 text-teal-600 flex items-center justify-center text-2xl mb-4">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy-900 mb-1">Service Hours</h3>
+                        <p class="text-base font-bold text-slate-800 mt-2">Daily: 9:00 AM – 10:00 PM</p>
+                        <p class="text-xs text-slate-500 mt-2 mb-4">Available 7 days a week for scheduling and inquiries.</p>
+                        <a href="#book-now" class="inline-flex items-center justify-center gap-2 w-full bg-navy-900 hover:bg-navy-800 text-white font-bold py-3 rounded-xl transition">
+                            Book Online
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Persistent Floating Action Buttons (Call 19387 & WhatsApp) -->
+    <div class="fixed bottom-5 right-5 z-50 flex flex-col gap-3">
+        <a href="https://wa.me/201102670999" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"
+           class="float-btn w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white flex items-center justify-center shadow-2xl transition transform hover:scale-110">
+            <i class="fa-brands fa-whatsapp text-3xl"></i>
+        </a>
+        <a href="tel:19387" aria-label="Call Hotline 19387"
+           class="pulse-cta w-14 h-14 rounded-full bg-orange-600 hover:bg-orange-700 text-white flex flex-col items-center justify-center shadow-2xl transition transform hover:scale-110">
+            <i class="fa-solid fa-phone-volume text-lg leading-none"></i>
+            <span class="text-[10px] font-extrabold leading-tight mt-0.5">19387</span>
+        </a>
+    </div>
+
+    <!-- Footer with Strong Google Ads Compliance & Independence Disclosure -->
+    <footer class="bg-navy-950 text-slate-300 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <h4 class="text-xl font-extrabold text-white mb-3">Call to Request Renewal</h4>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Independent home appliance renewal, refurbishment, and general maintenance for refrigerators, deep freezers, washing machines, water heaters, and stoves.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-3">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#home" class="hover:text-teal-400 transition">Home</a></li>
+                        <li><a href="#book-now" class="hover:text-teal-400 transition">Book Now</a></li>
+                        <li><a href="#our-work" class="hover:text-teal-400 transition">Our Work</a></li>
+                        <li><a href="#faq" class="hover:text-teal-400 transition">FAQ</a></li>
+                        <li><a href="#privacy-policy" class="hover:text-teal-400 transition">Privacy Policy (No Cookies)</a></li>
+                        <li><a href="#contact-us" class="hover:text-teal-400 transition">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-3">Contact Details</h4>
+                    <p class="text-sm mb-2"><strong class="text-amber-400">Hotline:</strong> <a href="tel:19387" class="hover:underline">19387</a></p>
+                    <p class="text-sm mb-2"><strong class="text-emerald-400">WhatsApp:</strong> <a href="https://wa.me/201102670999" target="_blank" rel="noopener noreferrer" class="hover:underline">01102670999</a></p>
+                </div>
+            </div>
+
+            <!-- Mandatory Independent Service & Google Ads Disclosure -->
+            <div class="rounded-2xl bg-navy-900 border border-slate-800 p-5 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                <p class="mb-2">
+                    <strong class="text-amber-400">Independence Disclosure:</strong> <strong>Call to Request Renewal</strong> is a completely independent service center and is <strong>NOT affiliated with, endorsed by, or representing any specific appliance brand or manufacturer</strong>.
+                </p>
+                <p>
+                    <strong class="text-teal-400">Advertising Transparency:</strong> We advertise on Google Ads to help customers easily find and reach our independent renewal and maintenance services. This website uses no cookies.
+                </p>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-slate-800 text-center text-xs text-slate-500">
+                &copy; 2026 Call to Request Renewal. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Application JavaScript (Hash Routing, Mobile Menu, Accordion, WhatsApp Form) -->
+    <script>
+        (function () {
+            const validRoutes = ['home', 'book-now', 'our-work', 'faq', 'privacy-policy', 'contact-us'];
+
+            function navigateToHash() {
+                let hash = window.location.hash.replace('#', '').trim().toLowerCase();
+                if (!validRoutes.includes(hash)) {
+                    hash = 'home';
+                }
+
+                // Switch visible section
+                document.querySelectorAll('.page-section').forEach(section => {
+                    section.classList.toggle('active', section.id === hash);
+                });
+
+                // Highlight active nav links (desktop & mobile)
+                document.querySelectorAll('[data-route]').forEach(link => {
+                    const isActive = link.getAttribute('data-route') === hash;
+                    if (isActive) {
+                        link.classList.add('bg-teal-50', 'text-teal-700');
+                        link.classList.remove('text-slate-600', 'text-slate-700');
+                    } else {
+                        link.classList.remove('bg-teal-50', 'text-teal-700');
+                        link.classList.add('text-slate-600');
+                    }
+                });
+
+                // Close mobile menu after navigation
+                const mobileMenu = document.getElementById('mobile-menu');
+                const mobileIcon = document.getElementById('mobile-menu-icon');
+                if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                    mobileIcon.classList.replace('fa-xmark', 'fa-bars');
+                }
+
+                // Scroll cleanly to top on route change
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileIcon = document.getElementById('mobile-menu-icon');
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    const isHidden = mobileMenu.classList.toggle('hidden');
+                    mobileIcon.classList.toggle('fa-bars', isHidden);
+                    mobileIcon.classList.toggle('fa-xmark', !isHidden);
+                });
+            }
+
+            // FAQ Accordion logic
+            document.querySelectorAll('.accordion-trigger').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const item = btn.closest('.accordion-item');
+                    const isOpen = item.classList.contains('open');
+                    document.querySelectorAll('.accordion-item').forEach(other => other.classList.remove('open'));
+                    if (!isOpen) item.classList.add('open');
+                });
+            });
+
+            // Booking Form -> Pre-filled WhatsApp Redirect
+            const bookingForm = document.getElementById('booking-form');
+            const feedback = document.getElementById('form-feedback');
+            if (bookingForm) {
+                bookingForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+
+                    const name = document.getElementById('customer-name').value.trim();
+                    const phone = document.getElementById('customer-phone').value.trim();
+                    const appliance = document.getElementById('appliance-type').value;
+                    const area = document.getElementById('customer-area').value.trim();
+                    const description = document.getElementById('issue-description').value.trim();
+
+                    const message = [
+                        'Hello Call to Request Renewal,',
+                        'I would like to book an independent appliance renewal service:',
+                        '',
+                        `• Name: ${name}`,
+                        `• Phone: ${phone}`,
+                        `• Appliance: ${appliance}`,
+                        `• Area/Address: ${area}`,
+                        `• Details: ${description}`
+                    ].join('\n');
+
+                    const whatsappUrl = `https://wa.me/201102670999?text=${encodeURIComponent(message)}`;
+
+                    feedback.textContent = 'Opening WhatsApp with your structured request details...';
+                    feedback.classList.remove('hidden');
+
+                    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+                });
+            }
+
+            // Listen for hash changes and initial load
+            window.addEventListener('hashchange', navigateToHash);
+            window.addEventListener('DOMContentLoaded', navigateToHash);
+        })();
+    </script>
+</body>
+</html>
